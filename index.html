@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>あなたはどのジブリタイプ？｜24タイプ性格診断</title>
+  <meta name="description" content="20問の4択質問から、あなたの性格を24タイプに診断します。恋愛、人間関係、目上の人、後輩との関わり方まで分析！">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="background-decoration decoration-1"></div>
+  <div class="background-decoration decoration-2"></div>
+
+  <main class="app">
+
+    <!-- START SCREEN -->
+    <section id="start-screen" class="screen active">
+
+      <div class="logo-area">
+        <div class="leaf-icon">🌿</div>
+        <p class="small-title">PERSONALITY DIAGNOSIS</p>
+
+        <h1>
+          あなたは<br>
+          <span>どのタイプ？</span>
+        </h1>
+
+        <div class="title-decoration">
+          ✦　✦　✦
+        </div>
+      </div>
+
+      <div class="intro-card">
+
+        <h2>20問・4択で性格診断</h2>
+
+        <p>
+          日常の人間関係から恋愛、<br>
+          目上の人や後輩への接し方まで。
+        </p>
+
+        <p>
+          あなたの回答から性格傾向を分析し、<br>
+          <strong>24タイプ</strong>の中から診断します。
+        </p>
+
+        <div class="diagnosis-info">
+          <div>
+            <span>📝</span>
+            <small>20問</small>
+          </div>
+
+          <div>
+            <span>🎯</span>
+            <small>4択</small>
+          </div>
+
+          <div>
+            <span>🌿</span>
+            <small>24タイプ</small>
+          </div>
+        </div>
+
+        <button id="start-button" class="main-button">
+          診断スタート
+          <span>→</span>
+        </button>
+
+      </div>
+
+      <p class="note">
+        ※この診断はエンターテインメントを目的としたものです。
+      </p>
+
+    </section>
+
+
+    <!-- QUESTION SCREEN -->
+    <section id="question-screen" class="screen">
+
+      <header class="question-header">
+
+        <div class="question-number">
+          QUESTION
+          <strong>
+            <span id="current-question">1</span>
+            /
+            <span id="total-question">20</span>
+          </strong>
+        </div>
+
+        <div class="progress-container">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+      </header>
+
+      <div class="question-card">
+
+        <div class="question-category" id="question-category">
+          HUMAN RELATIONSHIP
+        </div>
+
+        <h2 id="question-text">
+          質問文
+        </h2>
+
+        <div id="choices-container" class="choices-container">
+          <!-- JavaScriptで生成 -->
+        </div>
+
+      </div>
+
+      <p class="question-note">
+        直感で選んでください。考えすぎないのがポイントです。
+      </p>
+
+    </section>
+
+
+    <!-- LOADING SCREEN -->
+    <section id="loading-screen" class="screen">
+
+      <div class="loading-content">
+
+        <div class="loading-icon">🌿</div>
+
+        <h2>あなたの性格を分析中…</h2>
+
+        <p>
+          20個の回答から<br>
+          あなたのタイプを探しています。
+        </p>
+
+        <div class="loading-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RESULT SCREEN -->
+    <section id="result-screen" class="screen">
+
+      <div class="result-header">
+
+        <p class="result-label">YOUR RESULT</p>
+
+        <p class="result-intro">
+          あなたは……
+        </p>
+
+        <h1 id="result-type">
+          千尋タイプ
+        </h1>
+
+        <div class="result-subtitle" id="result-catchphrase">
+          静かに強い、成長型タイプ
+        </div>
+
+      </div>
+
+
+      <div class="result-card">
+
+        <div class="character-symbol" id="character-symbol">
+          🌱
+        </div>
+
+        <h2 id="character-name">
+          千尋
+        </h2>
+
+        <p id="result-description" class="result-description">
+          あなたの説明です。
+        </p>
+
+
+        <!-- SCORE -->
+        <div class="score-section">
+
+          <h3>あなたの性格バランス</h3>
+
+          <div class="score-item">
+            <div class="score-label">
+              <span>行動力</span>
+              <span id="score-action-text">★★★☆☆</span>
+            </div>
+            <div class="score-bar-bg">
+              <div id="score-action" class="score-bar"></div>
+            </div>
+          </div>
+
+          <div class="score-item">
+            <div class="score-label">
+              <span>共感力</span>
+              <span id="score-empathy-text">★★★☆☆</span>
+            </div>
+            <div class="score-bar-bg">
+              <div id="score-empathy" class="score-bar"></div>
+            </div>
+          </div>
+
+          <div class="score-item">
+            <div class="score-label">
+              <span>論理性</span>
+              <span id="score-logic-text">★★★☆☆</span>
+            </div>
+            <div class="score-bar-bg">
+              <div id="score-logic" class="score-bar"></div>
+            </div>
+          </div>
+
+          <div class="score-item">
+            <div class="score-label">
+              <span>リーダー力</span>
+              <span id="score-leadership-text">★★★☆☆</span>
+            </div>
+            <div class="score-bar-bg">
+              <div id="score-leadership" class="score-bar"></div>
+            </div>
+          </div>
+
+          <div class="score-item">
+            <div class="score-label">
+              <span>自立心</span>
+              <span id="score-independence-text">★★★☆☆</span>
+            </div>
+            <div class="score-bar-bg">
+              <div id="score-independence" class="score-bar"></div>
+            </div>
+          </div>
+
+          <div class="score-item">
+            <div class="score-label">
+              <span>柔軟性</span>
+              <span id="score-adaptability-text">★★★☆☆</span>
+            </div>
+            <div class="score-bar-bg">
+              <div id="score-adaptability" class="score-bar"></div>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- HIDDEN TYPE -->
+        <div class="hidden-type">
+
+          <div class="hidden-label">
+            YOUR HIDDEN TYPE
+          </div>
+
+          <h3 id="hidden-type-name">
+            アシタカタイプ
+          </h3>
+
+          <p id="hidden-type-description">
+            あなたの中に眠っているもう一つの性格。
+          </p>
+
+        </div>
+
+
+        <!-- RELATIONSHIPS -->
+        <div class="result-section">
+
+          <h3>👥 友人関係</h3>
+
+          <p id="friendship-text"></p>
+
+        </div>
+
+
+        <div class="result-section">
+
+          <h3>💕 恋愛では</h3>
+
+          <p id="love-text"></p>
+
+        </div>
+
+
+        <div class="result-section">
+
+          <h3>👑 目上の人には</h3>
+
+          <p id="superior-text"></p>
+
+        </div>
+
+
+        <div class="result-section">
+
+          <h3>👇 後輩・部下には</h3>
+
+          <p id="junior-text"></p>
+
+        </div>
+
+
+        <!-- GOOD / BAD -->
+        <div class="strength-grid">
+
+          <div class="strength-box">
+            <h3>✨ あなたの長所</h3>
+            <p id="strength-text"></p>
+          </div>
+
+          <div class="weakness-box">
+            <h3>⚠️ あなたの弱点</h3>
+            <p id="weakness-text"></p>
+          </div>
+
+        </div>
+
+
+        <!-- COMPATIBILITY -->
+        <div class="compatibility">
+
+          <h3>💘 相性がいいタイプ</h3>
+
+          <div class="compatibility-name" id="compatible-type">
+            トトロタイプ
+          </div>
+
+          <p id="compatible-description"></p>
+
+        </div>
+
+
+        <!-- SHARE -->
+        <div class="share-section">
+
+          <h3>診断結果をシェア</h3>
+
+          <div class="share-buttons">
+
+            <button id="share-button" class="share-button">
+              結果をシェア
+            </button>
+
+            <button id="copy-button" class="copy-button">
+              結果をコピー
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <button id="restart-button" class="restart-button">
+          ↻ もう一度診断する
+        </button>
+
+      </div>
+
+      <p class="result-footer">
+        ※本診断はエンターテインメント目的のオリジナル診断です。
+      </p>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
